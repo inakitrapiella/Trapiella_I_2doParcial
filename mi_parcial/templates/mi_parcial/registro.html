@@ -4,20 +4,35 @@
 {% block title %}Registro | WhiteSpace Studio{% endblock %}
 
 {% block extra_css %}
-<link rel="stylesheet" href="{% static 'css/globalStyles.css' %}">
+<link rel="stylesheet" href="{% static 'mi_parcial/style.css' %}">
 {% endblock %}
 
 {% block content %}
-<div class="form-container">
-    <h2>Registro</h2>
+<section class="auth-contenedor">
+  <div class="auth-card">
+    <p class="eyebrow">Acceso al sitio</p>
+    <h1>Crear cuenta</h1>
+    <p class="auth-texto">
+      El registro esta habilitado solo para correos autorizados por el administrador.
+    </p>
 
-    <form method="post">
-        {% csrf_token %}
-        {{ form.as_p }}
-        <button type="submit">Registrarse</button>
+    {% include 'includes/errores_campo.html' with errores=form.non_field_errors %}
+
+    <form method="post" novalidate class="formulario">
+      {% csrf_token %}
+      {% for field in form %}
+      <div class="campo">
+        <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+        {{ field }}
+        {% include 'includes/errores_campo.html' with field=field %}
+      </div>
+      {% endfor %}
+      <button type="submit" class="btn btn-primario">Registrarme</button>
     </form>
 
-    <p class="mt-3">¿Ya tenes cuenta? <a href="{% url 'login' %}">Iniciar sesion</a></p>
-</div>
+    <p class="auth-enlace">
+      Ya tenes cuenta? <a href="{% url 'login' %}">Inicia sesion</a>
+    </p>
+  </div>
+</section>
 {% endblock %}
-

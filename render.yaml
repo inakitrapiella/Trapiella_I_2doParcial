@@ -6,9 +6,39 @@ services:
       pip install -r requirements.txt &&
       python manage.py migrate &&
       python manage.py collectstatic --noinput
-    startCommand: "gunicorn mi_sitio.wsgi:application"
+    startCommand: "gunicorn parcial1.wsgi:application"
     envVars:
       - key: DJANGO_SETTINGS_MODULE
-        value: mi_sitio.settings
+        value: parcial1.settings
+      - key: DEBUG
+        value: "0"
+      - key: SECRET_KEY
+        generateValue: true
       - key: DATABASE_URL
-        value: postgresql://whitespacedb_user:P3ji0o2UW4cZxAnVWBzTgVUJh2wAZPWv@dpg-d1e8ksh5pdvs73bpv8vg-a.oregon-postgres.render.com/whitespacedb
+        sync: false
+      - key: DB_SSL_REQUIRE
+        value: "1"
+      - key: ALLOWED_HOSTS
+        value: whitespacestudio-3vki.onrender.com
+      - key: CSRF_TRUSTED_ORIGINS
+        value: https://whitespacestudio-3vki.onrender.com
+      - key: SITE_URL
+        value: https://whitespacestudio-3vki.onrender.com
+      - key: EMAIL_BACKEND
+        value: django.core.mail.backends.smtp.EmailBackend
+      - key: EMAIL_HOST
+        value: c2280296.ferozo.com
+      - key: EMAIL_PORT
+        value: "465"
+      - key: EMAIL_HOST_USER
+        value: inaki.trapiella@lalupitacontenidos.site
+      - key: EMAIL_HOST_PASSWORD
+        sync: false
+      - key: EMAIL_USE_SSL
+        value: "1"
+      - key: EMAIL_USE_TLS
+        value: "0"
+      - key: DEFAULT_FROM_EMAIL
+        value: inaki.trapiella@lalupitacontenidos.site
+      - key: CONTACT_EMAIL
+        value: inaki.trapiella@lalupitacontenidos.site

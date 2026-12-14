@@ -1,32 +1,38 @@
 {% extends 'base.html' %}
 {% load static %}
 
-{% block title %}Validar Cuenta{% endblock %}
+{% block title %}Validar cuenta | WhiteSpace Studio{% endblock %}
 
 {% block extra_css %}
 <link rel="stylesheet" href="{% static 'mi_parcial/style.css' %}">
 {% endblock %}
 
 {% block content %}
-<section class="contacto">
-  <h2 style="margin-bottom: 1rem;">Validar Cuenta</h2>
+<section class="auth-contenedor">
+  <div class="auth-card">
+    <p class="eyebrow">Ultimo paso</p>
+    <h1>Validar cuenta</h1>
+    <p class="auth-texto">
+      Ingresa el codigo que enviamos a tu correo electronico para activar la cuenta.
+    </p>
 
-  {% if mensaje %}
-    <div style="margin-bottom: 1rem; color: {% if correctamente in mensaje %}green{% else %}red{% endif %};">
-      {{ mensaje }}
-    </div>
-  {% endif %}
+    {% include 'includes/errores_campo.html' with errores=form.non_field_errors %}
 
-  <form method="POST" class="formulario">
-    {% csrf_token %}
-    <input type="email" name="email" placeholder="Correo electronico" required>
-    <input type="text" name="codigo" placeholder="Codigo de validacion" required>
-    <button type="submit">Validar</button>
-  </form>
+    <form method="post" novalidate class="formulario">
+      {% csrf_token %}
+      {% for field in form %}
+      <div class="campo">
+        <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+        {{ field }}
+        {% include 'includes/errores_campo.html' with field=field %}
+      </div>
+      {% endfor %}
+      <button type="submit" class="btn btn-primario">Validar cuenta</button>
+    </form>
 
-  <p style="margin-top: 1rem;">
-    ¿Ya validaste tu cuenta? <a href="{% url 'login' %}">Inicia sesion</a>
-  </p>
+    <p class="auth-enlace">
+      Ya validaste tu cuenta? <a href="{% url 'login' %}">Inicia sesion</a>
+    </p>
+  </div>
 </section>
 {% endblock %}
-

@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Gestor de contenidos | WhiteSpace Studio{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'mi_parcial/style.css' %}">
+{% endblock %}
+
+{% block content %}
+{% include 'includes/panel_nav.html' %}
+<section class="panel panel-angosto">
+  <div class="panel-encabezado">
+    <div>
+      <p class="eyebrow">Panel de administracion</p>
+      <h1>Gestor de contenidos</h1>
+      <p>Modifica el titulo y el texto de la pagina Nosotros.</p>
+    </div>
+  </div>
+
+  {% include 'includes/errores_campo.html' with errores=form.non_field_errors %}
+
+  <form method="post" novalidate class="formulario">
+    {% csrf_token %}
+    {% for field in form %}
+    <div class="campo">
+      <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+      {{ field }}
+      {% include 'includes/errores_campo.html' with field=field %}
+    </div>
+    {% endfor %}
+
+    <div class="form-acciones">
+      <button type="submit" class="btn btn-primario">Guardar cambios</button>
+      <a href="{% url 'nosotros' %}" class="btn btn-secundario">Ver pagina publica</a>
+    </div>
+  </form>
+</section>
+{% endblock %}

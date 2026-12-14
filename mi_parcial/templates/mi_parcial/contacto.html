@@ -1,30 +1,42 @@
 {% extends 'base.html' %}
 {% load static %}
 
-{% block title %}Contacto - WhiteSpace Studio{% endblock %}
+{% block title %}Contacto | WhiteSpace Studio{% endblock %}
 
 {% block extra_css %}
 <link rel="stylesheet" href="{% static 'mi_parcial/style.css' %}">
 {% endblock %}
 
-<script src="{% static 'mi_parcial/scripts.js' %}"></script>
-
-
-<div id="id_resultado"></div>
-
-
 {% block content %}
-<section class="contacto">
-    <h2>¿Tenes un proyecto?</h2>
-    <p>Hablemos</p>
-<form id="id_consultas" method="post">
-  {% csrf_token %}
-  {{ form.as_p }}
-  <button type="submit">Enviar</button>
-</form>
-        {% if mensajeexito %}
-        <div>{{mensajeexito}}</div>
-        {% endif %}
+<section class="seccion seccion-contacto">
+  <div class="seccion-encabezado">
+    <p class="eyebrow">Hablemos</p>
+    <h1>Tenes un proyecto?</h1>
+    <p>Contanos que necesitas y te respondemos a la brevedad.</p>
+  </div>
 
+  <form id="form-consulta" method="post" novalidate class="formulario">
+    {% csrf_token %}
+
+    {% include 'includes/errores_campo.html' with errores=form.non_field_errors %}
+
+    {% for field in form %}
+    <div class="campo">
+      <label for="{{ field.id_for_label }}">
+        {{ field.label }}
+        {% if field.field.required %}<span class="requerido">*</span>{% endif %}
+      </label>
+      {{ field }}
+      <span class="alerta alerta-error alerta-compacta" id="error-{{ field.id_for_label }}" aria-live="polite"></span>
+      {% include 'includes/errores_campo.html' with field=field %}
+    </div>
+    {% endfor %}
+
+    <button type="submit" class="btn btn-primario">Enviar consulta</button>
+  </form>
 </section>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'mi_parcial/validacion.js' %}"></script>
 {% endblock %}

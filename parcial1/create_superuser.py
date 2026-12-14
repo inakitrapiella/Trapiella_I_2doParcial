@@ -1,14 +1,21 @@
+import os
+
 from django.contrib.auth import get_user_model
 from django.db.utils import OperationalError
 
 try:
     User = get_user_model()
+    usuario = os.environ.get('SUPERUSER_USERNAME', 'postgres')
+    correo = os.environ.get('SUPERUSER_EMAIL', 'admin@mail.com')
+    password = os.environ.get('SUPERUSER_PASSWORD')
 
-    if not User.objects.filter(username='postgres').exists():
+    if not password:
+        print('Configura SUPERUSER_PASSWORD para crear el superusuario.')
+    elif not User.objects.filter(username=usuario).exists():
         User.objects.create_superuser(
-            username='postgres',
-            email='admin@mail.com',
-            password='Django'
+            username=usuario,
+            email=correo,
+            password=password,
         )
         print("Superusuario creado")
     else:

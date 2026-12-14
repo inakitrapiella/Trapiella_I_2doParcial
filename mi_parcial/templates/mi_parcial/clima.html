@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Clima en Buenos Aires | WhiteSpace Studio{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'mi_parcial/style.css' %}">
+{% endblock %}
+
+{% block content %}
+<section class="seccion">
+  <div class="seccion-encabezado">
+    <p class="eyebrow">API externa</p>
+    <h1>Clima en Buenos Aires</h1>
+    <p>Datos actualizados en tiempo real desde Open-Meteo.</p>
+  </div>
+
+  {% if clima.error %}
+  <div class="alerta alerta-error" role="alert">{{ clima.error }}</div>
+  {% else %}
+  <article class="clima-actual">
+    <div class="clima-temperatura">{{ clima.actual.temperatura }}°C</div>
+    <div class="clima-detalle">
+      <h2>{{ clima.actual.descripcion }}</h2>
+      <p>Sensacion termica: {{ clima.actual.sensacion }}°C</p>
+      <p>Humedad: {{ clima.actual.humedad }}%</p>
+      <p>Viento: {{ clima.actual.viento }} km/h</p>
+      <p>Precipitacion: {{ clima.actual.precipitacion }} mm</p>
+      <p class="clima-actualizado">Actualizado: {{ clima.actual.actualizado }}</p>
+    </div>
+  </article>
+
+  <h2 class="clima-subtitulo">Pronostico de 5 dias</h2>
+  <div class="pronostico-grid">
+    {% for dia in clima.pronostico %}
+    <article class="pronostico-card">
+      <h3>{{ dia.fecha_corta }}</h3>
+      <p>{{ dia.descripcion }}</p>
+      <p class="pronostico-temperaturas"><strong>{{ dia.maxima }}°</strong> / {{ dia.minima }}°</p>
+    </article>
+    {% endfor %}
+  </div>
+  {% endif %}
+</section>
+{% endblock %}

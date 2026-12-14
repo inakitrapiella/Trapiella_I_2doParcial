@@ -1,0 +1,23 @@
+{% extends 'emails/base.html' %}
+
+{% block titulo %}Nueva consulta desde el sitio web{% endblock %}
+
+{% block contenido %}
+<p style="margin:0 0 16px; color:#5b6470;">Recibiste una nueva consulta desde el formulario de contacto.</p>
+<table role="presentation" cellpadding="0" cellspacing="0" width="100%" style="font-size:14px;">
+  <tr>
+    <td style="padding:6px 0; color:#5b6470; width:110px;">Nombre:</td>
+    <td style="padding:6px 0;">{{ consulta.nombre }}</td>
+  </tr>
+  <tr>
+    <td style="padding:6px 0; color:#5b6470;">Correo:</td>
+    <td style="padding:6px 0;">{{ consulta.email }}</td>
+  </tr>
+  <tr>
+    <td style="padding:6px 0; color:#5b6470;">Categoria:</td>
+    <td style="padding:6px 0;">{{ consulta.categoria }}</td>
+  </tr>
+</table>
+<p style="margin:20px 0 6px; font-weight:700; color:#15171a;">Mensaje</p>
+<div style="margin:0; color:#5b6470; font-size:14px;">{{ consulta.mensaje|linebreaksbr }}</div>
+{% endblock %}

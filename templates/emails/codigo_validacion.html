@@ -1,0 +1,15 @@
+{% extends 'emails/base.html' %}
+
+{% block titulo %}Valida tu cuenta{% endblock %}
+
+{% block contenido %}
+<p style="margin:0 0 16px; color:#5b6470;">Hola {{ permitido.nombre }}:</p>
+<p style="margin:0 0 16px; color:#5b6470;">Recibimos tu solicitud de registro en WhiteSpace Studio.</p>
+<p style="margin:0 0 8px; color:#15171a; font-weight:700;">Tu codigo de validacion es:</p>
+<div style="display:inline-block; padding:12px 18px; margin-bottom:20px; background-color:#e8efff; border-left:4px solid #2563eb; border-radius:8px; font-family:Montserrat, Arial, sans-serif; font-size:22px; font-weight:700; letter-spacing:0.08em; color:#1e40af;">{{ permitido.codigo_validacion }}</div>
+<p style="margin:0 0 16px; color:#5b6470;">Ingresa el codigo en la seccion Validar cuenta del sitio para activar tu cuenta.</p>
+<p style="margin:0 0 16px;">
+  <a href="{{ site_url }}{% url 'validar_codigo' %}?email={{ permitido.email|urlencode }}" style="display:inline-block; padding:10px 18px; background-color:#111827; color:#ffffff; border-radius:999px; font-weight:700; text-decoration:none;">Validar cuenta</a>
+</p>
+<p style="margin:0; color:#5b6470; font-size:13px;">Si no solicitaste este registro, podes ignorar este mensaje.</p>
+{% endblock %}

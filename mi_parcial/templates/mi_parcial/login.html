@@ -1,38 +1,43 @@
 {% extends 'base.html' %}
 {% load static %}
 
-{% block title %}Iniciar Sesion | WhiteSpace Studio{% endblock %}
+{% block title %}Iniciar sesion | WhiteSpace Studio{% endblock %}
 
 {% block extra_css %}
-<link rel="stylesheet" href="{% static 'css/globalStyles.css' %}">
+<link rel="stylesheet" href="{% static 'mi_parcial/style.css' %}">
 {% endblock %}
 
 {% block content %}
-<div class="login-container">
-  <div class="login-card">
-    <h2 class="login-title">Iniciar Sesion</h2>
+<section class="auth-contenedor">
+  <div class="auth-card">
+    <p class="eyebrow">Bienvenido de nuevo</p>
+    <h1>Iniciar sesion</h1>
+    <p class="auth-texto">Ingresa con el correo y la contrasena de tu cuenta.</p>
 
-    {% if error %}
-        <div class="alert alert-danger">{{ error }}</div>
-    {% endif %}
+    {% include 'includes/errores_campo.html' with errores=form.non_field_errors %}
 
-    <form method="post">
+    <form method="post" novalidate class="formulario">
       {% csrf_token %}
-      <div class="form-group">
-        <label for="id_email">Correo electronico</label>
-        <input type="email" name="email" class="form-control" id="id_email" required>
+      {% if next %}<input type="hidden" name="next" value="{{ next }}">{% endif %}
+      {% for field in form %}
+      <div class="campo">
+        <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+        {{ field }}
+        {% include 'includes/errores_campo.html' with field=field %}
       </div>
-      <div class="form-group">
-        <label for="id_password">Contraseña</label>
-        <input type="password" name="password" class="form-control" id="id_password" required>
-      </div>
-      <button type="submit" class="btn-login">Ingresar</button>
+      {% endfor %}
+      <button type="submit" class="btn btn-primario">Ingresar</button>
     </form>
 
-    <p class="register-link">
-      ¿No tenes cuenta?
-      <a href="{% url 'registro' %}">Registrate aca</a>
+    <p class="auth-enlace">
+      No tenes cuenta? <a href="{% url 'registro' %}">Registrate</a>
+    </p>
+    <p class="auth-enlace">
+      Tenes un codigo pendiente? <a href="{% url 'validar_codigo' %}">Validar cuenta</a>
+    </p>
+    <p class="auth-enlace">
+      <a href="{% url 'password_reset' %}">Olvidé mi contraseña</a>
     </p>
   </div>
-</div>
+</section>
 {% endblock %}

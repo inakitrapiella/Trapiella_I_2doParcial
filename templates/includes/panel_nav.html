@@ -1,0 +1,17 @@
+{% load static %}
+<div class="panel-nav">
+  <div class="panel-nav-usuario">
+    <img src="{% static 'images/logo.png' %}" alt="" class="panel-nav-logo">
+    <span>Panel de administracion</span>
+    <span class="panel-nav-nombre">{{ user.first_name|default:user.username }}</span>
+  </div>
+  <nav class="panel-nav-enlaces" aria-label="Navegacion del panel">
+    <a href="{% url 'dashboard' %}" {% if request.resolver_match.url_name == 'dashboard' %}aria-current="page"{% endif %}>Gestor de consultas</a>
+    {% url 'cms' as cms_url %}
+    {% if cms_url %}<a href="{{ cms_url }}" {% if request.resolver_match.url_name == 'cms' %}aria-current="page"{% endif %}>Gestor de contenidos</a>{% endif %}
+    <form method="post" action="{% url 'logout' %}" class="form-logout">
+      {% csrf_token %}
+      <button type="submit" class="nav-salir">Cerrar sesion</button>
+    </form>
+  </nav>
+</div>

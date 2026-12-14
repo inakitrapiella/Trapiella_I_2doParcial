@@ -1,0 +1,9 @@
+{% if field %}
+  {% for error in field.errors %}
+  <span class="alerta alerta-error alerta-compacta" role="alert">{{ error }}</span>
+  {% endfor %}
+{% else %}
+  {% for error in errores %}
+  <div class="alerta alerta-error" role="alert">{{ error }}</div>
+  {% endfor %}
+{% endif %}

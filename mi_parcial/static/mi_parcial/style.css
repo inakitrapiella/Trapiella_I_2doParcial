@@ -1,152 +1,228 @@
 .hero {
-    padding: 6rem 2rem;
+    max-width: var(--ancho-maximo);
+    margin: 0 auto;
+    padding: 4.5rem 1.5rem 2rem;
     text-align: center;
 }
 
 .hero h1 {
-    font-size: 3rem;
-    font-weight: 700;
-    margin-bottom: 1rem;
-    letter-spacing: -1px;
+    max-width: 850px;
+    margin: 0.7rem auto 1rem;
 }
 
-.hero p {
-    font-size: 1.2rem;
-    color: #111111;
-}
-
-.servicios {
-    padding: 4rem 2rem;
-    text-align: center;
-}
-
-.grid-servicios {
-    display: flex;
-    flex-direction: column;
-    gap: 2rem;
-    max-width: 1000px;
-    margin: auto;
-}
-
-.grid-servicios .servicio {
-    text-align: center;
-}
-
-.grid-servicios .servicio img {
-    width: 100%;
-    max-width: 300px;
-    border-radius: 8px;
-    margin-bottom: 1rem;
-}
-
-.grid-servicios .servicio h3 {
+.hero-texto {
+    max-width: 720px;
+    margin: 0 auto 1.8rem;
     font-size: 1.1rem;
-    font-weight: 500;
 }
 
-.contacto {
-    padding: 5rem 2rem;
+.hero-acciones {
+    display: flex;
+    justify-content: center;
+    gap: 0.8rem;
+    flex-wrap: wrap;
+    margin-bottom: 2.5rem;
+}
+
+.hero-imagen {
+    width: 100%;
+    max-width: 980px;
+    max-height: 460px;
+    object-fit: cover;
+    margin: 0 auto;
+    border-radius: 18px;
+    box-shadow: var(--sombra);
+}
+
+.seccion {
+    width: 100%;
+    max-width: var(--ancho-maximo);
+    margin: 0 auto;
+    padding: 3.5rem 1.5rem 1rem;
+}
+
+.seccion-encabezado {
+    max-width: 780px;
+    margin: 0 auto 2.2rem;
     text-align: center;
-    background-color: #eaeaea;
 }
 
-.contacto h2 {
-    font-size: 2rem;
+.seccion-encabezado h1 {
+    margin: 0.5rem 0 0.8rem;
+}
+
+.seccion-encabezado p {
+    font-size: 1.02rem;
+}
+
+.seccion-resumen {
+    max-width: var(--ancho-maximo);
+    margin: 0 auto;
+    padding: 1rem 1.5rem 0;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+}
+
+.resumen-card {
+    padding: 1.5rem;
+    border: 1px solid var(--color-borde);
+    border-radius: var(--radio);
+    background-color: var(--color-fondo-suave);
+}
+
+.resumen-card h2 {
+    font-size: 1.1rem;
     margin-bottom: 0.5rem;
 }
 
-.contacto p {
-    font-size: 1rem;
-    margin-bottom: 2rem;
+.resumen-card p {
+    margin-bottom: 0.75rem;
 }
 
-form {
+.grid-servicios {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.2rem;
+}
+
+.servicio-card {
+    overflow: hidden;
+    border: 1px solid var(--color-borde);
+    border-radius: 16px;
+    background-color: #ffffff;
+    box-shadow: var(--sombra);
+}
+
+.servicio-card img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+}
+
+.servicio-contenido {
+    padding: 1.25rem;
+}
+
+.servicio-contenido h2 {
+    font-size: 1.1rem;
+    margin-bottom: 0.5rem;
+}
+
+.imagen-nosotros {
+    width: 100%;
+    max-width: 760px;
+    margin: 0 auto;
+    border-radius: 16px;
+    box-shadow: var(--sombra);
+}
+
+.seccion-contacto {
+    padding-bottom: 2rem;
+}
+
+.clima-actual {
+    max-width: 760px;
+    margin: 0 auto;
     display: flex;
-    flex-direction: column;
-    gap: 1rem;
-    max-width: 500px;
-    margin: auto;
+    align-items: center;
+    justify-content: center;
+    gap: 2rem;
+    flex-wrap: wrap;
+    padding: 2rem;
+    border-radius: 18px;
+    background: linear-gradient(135deg, #eef4ff, #f8fafc);
+    border: 1px solid var(--color-borde);
 }
 
-form input,
-form textarea {
-    padding: 0.75rem;
-    border: 1px solid #ccc;
-    border-radius: 4px;
+.clima-temperatura {
+    font-family: 'Montserrat', sans-serif;
+    font-size: clamp(3.5rem, 8vw, 5.5rem);
+    font-weight: 700;
+    color: var(--color-primario);
+    line-height: 1;
+}
+
+.clima-detalle h2 {
+    font-size: 1.4rem;
+    margin-bottom: 0.7rem;
+}
+
+.clima-detalle p {
+    margin-bottom: 0.2rem;
+}
+
+.clima-actualizado {
+    margin-top: 0.7rem;
+    font-size: 0.82rem;
+}
+
+.clima-subtitulo {
+    text-align: center;
+    margin: 2.5rem 0 1rem;
+}
+
+.pronostico-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 0.8rem;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.pronostico-card {
+    padding: 1rem;
+    text-align: center;
+    border: 1px solid var(--color-borde);
+    border-radius: var(--radio);
+    background-color: #ffffff;
+}
+
+.pronostico-card h3 {
     font-size: 1rem;
+    margin-bottom: 0.5rem;
 }
 
-button {
-    background-color: #111111;
-    color: #FFFFFF;
-    border: none;
-    padding: 0.75rem;
-    border-radius: 4px;
-    font-size: 1rem;
-    cursor: pointer;
-    transition: background 0.3s ease;
+.pronostico-card p {
+    font-size: 0.85rem;
+    margin-bottom: 0.35rem;
 }
 
-button:hover {
-    background-color: #111111;
+.pronostico-temperaturas {
+    color: var(--color-texto);
 }
 
-.respuesta {
-    margin-top: 1rem;
-    color: #4d96ff;
-    font-weight: bold;
+@media (max-width: 900px) {
+    .seccion-resumen,
+    .grid-servicios {
+        grid-template-columns: 1fr;
+    }
+
+    .grid-servicios {
+        max-width: 620px;
+        margin: 0 auto;
+    }
+
+    .pronostico-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
 }
 
-.login-container {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  min-height: 70vh;
-  padding: 20px;
-}
+@media (max-width: 640px) {
+    .hero {
+        padding: 3rem 1rem 1.5rem;
+    }
 
-.login-card {
-  background-color: #ffffff;
-  padding: 30px;
-  border-radius: 12px;
-  box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
-  width: 100%;
-  max-width: 400px;
-}
+    .seccion {
+        padding: 2.5rem 1rem 1rem;
+    }
 
-.login-card h2 {
-  font-family: 'Montserrat', sans-serif;
-  font-weight: 600;
-}
+    .clima-actual {
+        padding: 1.5rem;
+        gap: 1rem;
+    }
 
-.form-group {
-  margin-bottom: 15px;
-}
-
-.form-group label {
-  font-weight: 500;
-  margin-bottom: 5px;
-  display: block;
-}
-
-.form-group input {
-  width: 100%;
-  padding: 10px;
-  border: 1px solid #aaa;
-  border-radius: 6px;
-}
-
-.btn-login {
-  width: 100%;
-  padding: 10px;
-  background-color: #111;
-  color: white;
-  border: none;
-  border-radius: 6px;
-  margin-top: 10px;
-}
-
-.register-link {
-  margin-top: 15px;
-  text-align: center;
+    .pronostico-grid {
+        grid-template-columns: 1fr;
+    }
 }

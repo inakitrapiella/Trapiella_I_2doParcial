@@ -1,26 +1,40 @@
 {% extends 'base.html' %}
 {% load static %}
 
-{% block title %}WhiteSpace Studio{% endblock %}
+{% block title %}Inicio | WhiteSpace Studio{% endblock %}
 
 {% block extra_css %}
 <link rel="stylesheet" href="{% static 'mi_parcial/style.css' %}">
 {% endblock %}
 
-{% block extra_js %}
-<script src="{% static 'mi_parcial/scripts.js' %}"></script>
-{% endblock %}
-
 {% block content %}
-
-<section style="text-align: center; padding: 50px 20px; background-color: #f8f9fa;">
-  <h1 style="font-size: 2.5rem; margin-bottom: 20px;">Bienvenido a WhiteSpace Studio</h1>
-  <p style="max-width: 800px; margin: 0 auto; font-size: 1.2rem; line-height: 1.6;">
-    Este sitio esta pensado para que descubras lo mejor de nuestro estudio: servicios de branding profesional, diseño UX/UI, consultoria creativa y mucho mas.
-    Explora nuestras paginas para conocer el equipo, nuestros trabajos y como podemos ayudarte a destacar tu marca.
+<section class="hero">
+  <p class="eyebrow">Branding · UX/UI · Consultoria creativa</p>
+  <h1>Ideas claras para marcas que quieren crecer</h1>
+  <p class="hero-texto">
+    En WhiteSpace Studio combinamos estrategia, diseno y creatividad para construir
+    experiencias visuales que conectan con las personas.
   </p>
-
-  <img src="{% static 'images/servicios.jpg' %}" alt="Imagen de bienvenida" style="width: 100%; max-width: 800px; margin-top: 30px; border-radius: 10px;">
+  <div class="hero-acciones">
+    <a href="{% url 'contacto' %}" class="btn btn-primario">Hablemos de tu proyecto</a>
+    <a href="{% url 'servicios' %}" class="btn btn-secundario">Ver servicios</a>
+  </div>
+  <img src="{% static 'images/servicios.jpg' %}" alt="Espacio de trabajo de WhiteSpace Studio" class="hero-imagen">
 </section>
 
+<section class="seccion-resumen">
+  <div class="resumen-card">
+    <h2>Diseno con proposito</h2>
+    <p>Construimos identidades y productos digitales pensados para durar y comunicar mejor.</p>
+  </div>
+  <div class="resumen-card">
+    <h2>Mirada estrategica</h2>
+    <p>Cada decision visual parte de tus objetivos, tu publico y tu forma de trabajar.</p>
+  </div>
+  <div class="resumen-card">
+    <h2>Clima en Buenos Aires</h2>
+    <p>Consultamos el clima de la ciudad en tiempo real desde una API externa.</p>
+    <a href="{% url 'clima' %}" class="enlace">Ver el clima actual</a>
+  </div>
+</section>
 {% endblock %}

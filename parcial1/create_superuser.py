@@ -1,7 +1,13 @@
 import os
 
-from django.contrib.auth import get_user_model
+import django
 from django.db.utils import OperationalError
+
+os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'parcial1.settings')
+django.setup()
+
+from django.contrib.auth import get_user_model
+
 
 try:
     User = get_user_model()
